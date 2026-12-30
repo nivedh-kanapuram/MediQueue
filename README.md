@@ -135,11 +135,6 @@ For API testing, import both files from `tests/postman/` into Postman, select th
 
 ---
 
-## Seeded Demo Accounts *(created by `node src/seed/seed.js`)*
-- **Admin:** `admin@mediqueue.local` / `AdminPass123`
-- **Doctor:** `dr.sharma@mediqueue.local` / `DemoPass123` *(also `dr.iyer@mediqueue.local`)*
-- **Patient:** `patient.demo@mediqueue.local` / `DemoPass123` *(or register new patients on `/register`)*
-
 ---
 
 ## Documentation Directory (`documentation/`)
