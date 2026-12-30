@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build & deployment outputs
+frontend/dist/
+.vercel/
+frontend/.vercel/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# SQLite local database files (including WAL/SHM journal files)
+database/*.sqlite
+database/*.sqlite-wal
+database/*.sqlite-shm
+database/*.db
+
+# Runtime uploads, exports, and logs (keep folder structure via .gitkeep)
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/exports/*
+!storage/exports/.gitkeep
+storage/logs/*
+!storage/logs/.gitkeep
+
+# Local Postman scratch folders (tests/postman/ is kept)
+.postman/
+postman/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

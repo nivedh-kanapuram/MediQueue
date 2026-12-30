@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: #DCEBDF;
+    color: #174D3A;
+  }
+
+  /* Subtle custom scrollbar matching botanical palette */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C8DEC9;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9EBFA6;
+  }
+}
+
+@layer components {
+  .mq-card {
+    @apply bg-white border border-sage-border rounded-2xl shadow-card;
+  }
+  .mq-input {
+    @apply w-full rounded-xl border border-sage-border bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-muted/70 transition-all duration-150 focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/15 disabled:bg-mint-soft disabled:cursor-not-allowed;
+  }
+  .mq-label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-charcoal-secondary mb-1.5;
+  }
+  .mq-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-emerald px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition-all duration-200 hover:brightness-105 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .mq-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-sage-border bg-white px-4 py-2.5 text-sm font-semibold text-forest transition-all duration-150 hover:bg-mint hover:border-sage-muted active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .mq-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-red-700 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .mq-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-charcoal-secondary transition-colors hover:bg-mint hover:text-forest disabled:opacity-50;
+  }
+  .mq-table-th {
+    @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted bg-mint-soft/70 border-b border-sage-border;
+  }
+  .mq-table-td {
+    @apply px-4 py-3.5 text-sm text-charcoal border-b border-sage-border/60 align-middle;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
