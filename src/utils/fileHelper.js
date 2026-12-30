@@ -3,8 +3,12 @@
 const fs = require('fs/promises');
 const path = require('path');
 
-const UPLOAD_DIR = path.resolve(__dirname, '../../storage/uploads');
-const EXPORT_DIR = path.resolve(__dirname, '../../storage/exports');
+const UPLOAD_DIR = process.env.UPLOAD_DIR
+  ? path.resolve(process.env.UPLOAD_DIR)
+  : path.resolve(__dirname, '../../storage/uploads');
+const EXPORT_DIR = process.env.EXPORT_DIR
+  ? path.resolve(process.env.EXPORT_DIR)
+  : path.resolve(__dirname, '../../storage/exports');
 
 const ALLOWED_MIME_TYPES = Object.freeze({
   'application/pdf': { ext: '.pdf', signature: 'pdf' },
