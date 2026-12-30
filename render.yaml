@@ -4,11 +4,13 @@ services:
     runtime: node
     region: singapore
     plan: free
-    buildCommand: npm ci
+    buildCommand: npm ci && npm rebuild sqlite3 --build-from-source
     startCommand: npm start
     healthCheckPath: /api/v1/health
     autoDeploy: true
     envVars:
+      - key: NODE_VERSION
+        value: "24"
       - key: NODE_ENV
         value: production
       - key: API_PREFIX
